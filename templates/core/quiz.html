@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-hero compact">
+  <span class="eyebrow">KNOWLEDGE CHECK</span>
+  <h1>{{ quiz.title }}</h1>
+  <p>{{ quiz.description }}</p>
+  <p class="quiz-meta">10 MCQ questions · Choose one answer for each question.</p>
+</section>
+<section class="form-wrap">
+  <form method="post" class="form-card">
+    {% csrf_token %}
+    {% for q in questions %}
+      <fieldset class="question">
+        <legend>{{ forloop.counter }}. {{ q.text }}</legend>
+        <label class="choice"><input type="radio" name="{{ q.id }}" value="A" required> A. {{ q.option_a }}</label>
+        <label class="choice"><input type="radio" name="{{ q.id }}" value="B" required> B. {{ q.option_b }}</label>
+        <label class="choice"><input type="radio" name="{{ q.id }}" value="C" required> C. {{ q.option_c }}</label>
+        <label class="choice"><input type="radio" name="{{ q.id }}" value="D" required> D. {{ q.option_d }}</label>
+      </fieldset>
+    {% empty %}
+      <p>No questions have been added to this quiz yet. Please contact your teacher.</p>
+    {% endfor %}
+    {% if questions %}<button class="btn primary" type="submit">Submit quiz</button>{% endif %}
+  </form>
+</section>
+{% endblock %}

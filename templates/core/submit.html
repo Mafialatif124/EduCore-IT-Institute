@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="page-hero compact"><h1>Submit assignment</h1><p>{{ assignment.title }}</p></section><section class="form-wrap"><form method="post" enctype="multipart/form-data" class="form-card">{% csrf_token %}{{ form.as_p }}<button class="btn primary">Submit work</button></form></section>{% endblock %}

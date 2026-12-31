@@ -1,0 +1,194 @@
+
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}EduCore | Learn. Build. Grow.{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-copy">
+        <span class="eyebrow">EDUCORE IT INSTITUTE</span>
+
+        <h1>Build skills for<br><em>what’s next.</em></h1>
+
+        <p>
+            Practical technology training, expert guidance and a learning
+            community that helps you turn ambition into ability.
+        </p>
+
+        <div class="hero-actions">
+            <a class="btn primary" href="{% url 'courses' %}">
+                Explore courses ↗
+            </a>
+
+            <a class="btn ghost" href="{% url 'admission' %}">
+                Apply for admission
+            </a>
+        </div>
+
+        <div class="hero-stats">
+            <div>
+                <b>Career-focused</b>
+                <small>Practical learning</small>
+            </div>
+
+            <div>
+                <b>Expert mentors</b>
+                <small>Guided progress</small>
+            </div>
+
+            <div>
+                <b>Learn by doing</b>
+                <small>Real projects</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Original Coding Design -->
+    <div class="hero-art">
+
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+
+        <div class="code-card">
+            <div class="dots">● ● ●</div>
+
+            <p><span>01</span> &lt;learn /&gt;</p>
+            <p><span>02</span> buildSkills()</p>
+
+            <p>
+                <span>03</span> launchFuture<span class="cursor">▍</span>
+            </p>
+
+            <div class="code-tag">
+                YOUR NEXT CHAPTER STARTS HERE
+            </div>
+        </div>
+
+        <div class="float-card">
+            ✦ &nbsp; Learn something<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;that moves you forward
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- COURSES SECTION -->
+<section class="section">
+
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">LEARNING PATHS</span>
+            <h2>Explore our courses</h2>
+        </div>
+
+        <a class="text-link" href="{% url 'courses' %}">
+            View all courses →
+        </a>
+    </div>
+
+    <div class="course-grid">
+
+        {% for course in courses %}
+
+        <article class="course-card">
+
+            <div class="course-icon">⌘</div>
+
+            <span class="tag">{{ course.category }}</span>
+
+            <h3 class="course-title">{{ course.title }}</h3>
+
+            <p>{{ course.description|truncatewords:18 }}</p>
+
+            <div class="card-meta">
+                <span>{{ course.duration }}</span>
+                <b>PKR {{ course.fee }}</b>
+            </div>
+
+            <a href="{% url 'course_detail' course.slug %}"
+               class="text-link">
+                Course details →
+            </a>
+
+        </article>
+
+        {% empty %}
+
+        <p class="empty">
+            Courses will appear here once added by the institute.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- ADMISSION BANNER -->
+<section class="banner">
+
+    <div>
+        <span class="eyebrow">READY TO BEGIN?</span>
+
+        <h2>Your future is a skill away.</h2>
+
+        <p>
+            Find the right course and take your first step today.
+        </p>
+    </div>
+
+    <a class="btn white" href="{% url 'admission' %}">
+        Start your application ↗
+    </a>
+
+</section>
+
+
+<!-- NOTICES SECTION -->
+<section class="section">
+
+    <div class="section-head">
+        <div>
+            <span class="eyebrow">STAY INFORMED</span>
+            <h2>Latest updates</h2>
+        </div>
+    </div>
+
+    <div class="notice-grid">
+
+        {% for notice in notices %}
+
+        <div class="notice">
+
+            <span class="tag">NOTICE</span>
+
+            <h3>{{ notice.title }}</h3>
+
+            <p>{{ notice.body|truncatewords:22 }}</p>
+
+        </div>
+
+        {% empty %}
+
+        <div class="notice">
+            <h3>Welcome to EduCore</h3>
+
+            <p>
+                Check back for institute announcements and upcoming events.
+            </p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
